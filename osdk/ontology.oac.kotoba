@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8411
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communitypublicadministration.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8411")
+  (:iri-base "https://itonami.cloud/ns/community-public-administration#")
+
+  (class :community-public-administration/CaseIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:community-public-administration/DomainGovernedArtifact])
+    (:primary-key :community-public-administration/entityId)
+    (:required [:community-public-administration/entityId :community-public-administration/caseNumber :community-public-administration/submitterId :community-public-administration/serviceCategory :community-public-administration/jurisdictionCode :community-public-administration/filingTimestamp :community-public-administration/status])
+    (:invariant "A CaseIntake may only transition to CaseDecision when the governor check passes and all required procedure assessments are complete.")
+    (:meaning "Enforces the public administration governor contract on case state transitions, ensuring only valid transitions (intake→review→decided→notif"))
+
+  (class :community-public-administration/ProcedureAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:community-public-administration/DomainGovernedArtifact])
+    (:primary-key :community-public-administration/entityId)
+    (:required [:community-public-administration/entityId :community-public-administration/assessmentCode :community-public-administration/jurisdictionCode :community-public-administration/serviceCategory :community-public-administration/statutoryDeadlineDays :community-public-administration/usesBusinessDays :community-public-administration/appealWindowDays])
+    (:invariant "An AppealRecord may only be created when the related CaseDecision is appealable and the filing timestamp is within appealWindowDays of the d")
+    (:meaning "Validates that appeals are filed within the statutory appeal window defined by the ProcedureAssessment, and that the decision is appealable."))
+
+  (class :community-public-administration/CaseDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:community-public-administration/DomainGovernedArtifact])
+    (:primary-key :community-public-administration/entityId)
+    (:required [:community-public-administration/entityId :community-public-administration/decisionCode :community-public-administration/caseIntakeId :community-public-administration/outcome :community-public-administration/decisionTimestamp :community-public-administration/reasoningSummary :community-public-administration/governorCheckPassed])
+    (:invariant "A CitizenNotification must have a sentTimestamp before any delivered or acknowledged flag can be set to true.")
+    (:meaning "Tracks the lifecycle of citizen notifications from dispatch through delivery confirmation and acknowledgment, ensuring audit trail completen"))
+
+  (class :community-public-administration/CitizenNotification
+    (:extends [:kotoba/Resource])
+    (:implements [:community-public-administration/DomainGovernedArtifact])
+    (:primary-key :community-public-administration/entityId)
+    (:required [:community-public-administration/entityId :community-public-administration/notificationCode :community-public-administration/caseIntakeId :community-public-administration/decisionId :community-public-administration/channel :community-public-administration/sentTimestamp :community-public-administration/delivered])
+    (:invariant "Every CaseIntake must resolve to exactly one active ProcedureAssessment matching its jurisdictionCode and serviceCategory.")
+    (:meaning "Resolves which ProcedureAssessment applies to a given CaseIntake based on jurisdiction and service category matching."))
+
+  (class :community-public-administration/AppealRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-public-administration/DomainGovernedArtifact])
+    (:primary-key :community-public-administration/entityId)
+    (:required [:community-public-administration/entityId :community-public-administration/appealNumber :community-public-administration/caseIntakeId :community-public-administration/decisionId :community-public-administration/filedTimestamp :community-public-administration/withinDeadline :community-public-administration/grounds])
+    (:invariant "Once a CaseDecision is rendered, its outcome, reasoningSummary, and decisionTimestamp are immutable and cannot be modified.")
+    (:meaning "Maintains an immutable audit ledger of all case decisions, ensuring transparency and accountability as required by the social impact commitm"))
+
+  (class :community-public-administration/JurisdictionRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-public-administration/DomainGovernedArtifact])
+    (:primary-key :community-public-administration/entityId)
+    (:required [:community-public-administration/entityId :community-public-administration/jurisdictionCode :community-public-administration/jurisdictionName :community-public-administration/populationEstimate :community-public-administration/governanceLevel :community-public-administration/activeProcedureCount :community-public-administration/lastSynced])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A registered jurisdiction with its administrative boundaries, governance structure, and applicable procedure rules."))
+
+  (relation :community-public-administration/caseIntakeHasDecision
+    (:from :community-public-administration/CaseIntake)
+    (:to :community-public-administration/CaseDecision)
+    (:foreign-key :community-public-administration/entityId))
+
+  (relation :community-public-administration/caseDecisionHasNotification
+    (:from :community-public-administration/CaseDecision)
+    (:to :community-public-administration/CitizenNotification)
+    (:foreign-key :community-public-administration/entityId))
+
+  (relation :community-public-administration/caseDecisionHasAppeal
+    (:from :community-public-administration/CaseDecision)
+    (:to :community-public-administration/AppealRecord)
+    (:foreign-key :community-public-administration/entityId))
+
+  (relation :community-public-administration/jurisdictionGovernsProcedure
+    (:from :community-public-administration/JurisdictionRegistry)
+    (:to :community-public-administration/ProcedureAssessment)
+    (:foreign-key :community-public-administration/entityId))
+
+  (relation :community-public-administration/jurisdictionReceivesCase
+    (:from :community-public-administration/JurisdictionRegistry)
+    (:to :community-public-administration/CaseIntake)
+    (:foreign-key :community-public-administration/entityId))
+
+  (action :community-public-administration/register-case-intake
+    (:target :community-public-administration/CaseIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new case intake record from a citizen-submitted service request, assigning a case number and setting initial workflow status."))
+
+  (action :community-public-administration/render-case-decision
+    (:target :community-public-administration/CaseDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produces a formal administrative decision on a case, validating against the public administration governor and recording the outcome and reasoning."))
+
+  (action :community-public-administration/dispatch-citizen-notification
+    (:target :community-public-administration/CitizenNotification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sends a formal notification to the citizen regarding a case decision, selecting the appropriate channel and language."))
+
+  (action :community-public-administration/file-appeal
+    (:target :community-public-administration/AppealRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a citizen appeal against a case decision, validating that the appeal falls within the statutory appeal window."))
+
+  (action :community-public-administration/update-jurisdiction-registry
+    (:target :community-public-administration/JurisdictionRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a jurisdiction entry in the registry, syncing administrative boundaries and governance metadata."))
+
+  (action :community-public-administration/assess-procedure-requirements
+    (:target :community-public-administration/ProcedureAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates and records the applicable administrative procedures, deadlines, and appeal rights for a jurisdiction and service category."))
+
+)

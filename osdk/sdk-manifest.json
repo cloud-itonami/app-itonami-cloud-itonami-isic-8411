@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-841-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic8411",
+  "ontologySha256": "ba22318721b4f792fd5545dc63164922f823736b75d41db03565e861e7ac3fd3",
+  "ontologyMetadataSha256": "014c026925f4f9e9b5ca7ddc702a97eb4d76576bc32e2d4112445bba29c67ac4",
+  "sdkTreeSha256": "eeb029f4af4406376d19e188d76e9d2ab85dfaa0aa4e5d53bb4d5eb720e0fa49",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d3f98172f263ad335e7bb4b5c7793372b825562cd99e511cc1a2b7701e8b6b15"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "10fec88e01005024d40c86fdf970f086b06642def6beb51b030b1ec26b3e891c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c6825582fe45df89f46f3def0fa760315dab110b5888200c1b7cd4bc79c9a8d6"
+    },
+    {
+      "path": "sdk/ontology/actions/assessProcedureRequirements.ts",
+      "sha256": "5d6fc91127ea77f21ce1425c6c279d4aafc836cd5956bc54a80579f8b74a1c44"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchCitizenNotification.ts",
+      "sha256": "4cb21e7fff6d25c2b4e47812083d457dbed091c05e35ebe18d90b9a4809be9f0"
+    },
+    {
+      "path": "sdk/ontology/actions/fileAppeal.ts",
+      "sha256": "e5586e32c7654d6190535f90043f5706fce3df332a95d49e09aaa0f7f8298cb7"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCaseIntake.ts",
+      "sha256": "bdb2680dc0a1a1cb231c62c9980faca36eefc7691ba24097718204e3487a4999"
+    },
+    {
+      "path": "sdk/ontology/actions/renderCaseDecision.ts",
+      "sha256": "55926dd0a356427e8f9261c34f57a1ccc7f6e65c4310fbbc6cdc95ea60973868"
+    },
+    {
+      "path": "sdk/ontology/actions/updateJurisdictionRegistry.ts",
+      "sha256": "80f3fd54268ecd192781a5d038105950a0f7dd99ff09a2405d831f871828c243"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "1a5ee8e552576703ac164d3180b630d2f3c1dd814fd5f7d2e141f47a98f6a808"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "989d71ef5093c7997b3b6f66cd0751cc39af269cef6310895ce7add0802ec750"
+    },
+    {
+      "path": "sdk/ontology/objects/AppealRecord.ts",
+      "sha256": "8507b78966c87aa8f8eb749bccd0c1db956f98cd97687d14716bda31f92aed8d"
+    },
+    {
+      "path": "sdk/ontology/objects/CaseDecision.ts",
+      "sha256": "3311cf27811962fc67bf852c180ec6913ba8f74c68ff99d0cd7d5d9333e5088c"
+    },
+    {
+      "path": "sdk/ontology/objects/CaseIntake.ts",
+      "sha256": "6e28badcf0710743244a05efb43a704337df6934e9423318683897fa78be62e9"
+    },
+    {
+      "path": "sdk/ontology/objects/CitizenNotification.ts",
+      "sha256": "fc7caec2634054d8b705583678a206d343e56d38276f9af4cc8d70a680ab43b9"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionRegistry.ts",
+      "sha256": "ddb9ad82c58807a0b99060d10aed3e52b9549a7ef9091529bc3ead5de34f2a01"
+    },
+    {
+      "path": "sdk/ontology/objects/ProcedureAssessment.ts",
+      "sha256": "a98003e0879bb0e2c1d083c302d5a9428a40f1cd763f792ad639268bba2ea1a8"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

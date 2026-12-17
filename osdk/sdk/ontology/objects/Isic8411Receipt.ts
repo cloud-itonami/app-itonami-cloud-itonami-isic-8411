@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CaseDecision } from './CaseDecision.js';
-import type { JurisdictionRegistry } from './JurisdictionRegistry.js';
+import type { Isic8411SchemeEntry } from './Isic8411SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CaseIntake {
+export namespace Isic8411Receipt {
   export type PropertyKeys =
-    | 'caseNumber'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'filingTimestamp'
     | 'governanceStatus'
-    | 'jurisdictionCode'
-    | 'serviceCategory'
-    | 'status'
-    | 'submitterId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly decisions: CaseDecision.ObjectSet;
-    readonly receivingJurisdiction: $SingleLinkAccessor<JurisdictionRegistry>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8411SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CaseNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly caseNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,21 +58,9 @@ export namespace CaseIntake {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FilingTimestamp'
-     */
-    readonly filingTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +70,39 @@ export namespace CaseIntake {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceCategory'
+     *   display name: 'ReceiptId'
      */
-    readonly serviceCategory: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmitterId'
+     *   display name: 'RootCid'
      */
-    readonly submitterId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace CaseIntake {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CaseIntake, CaseIntake.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8411Receipt, Isic8411Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CaseIntake.Props = keyof CaseIntake.Props,
-  > = $Osdk.Instance<CaseIntake, OPTIONS, K>;
+    K extends keyof Isic8411Receipt.Props = keyof Isic8411Receipt.Props,
+  > = $Osdk.Instance<Isic8411Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CaseIntake.Props = keyof CaseIntake.Props,
+    K extends keyof Isic8411Receipt.Props = keyof Isic8411Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CaseIntake extends $ObjectTypeDefinition {
+export interface Isic8411Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CaseIntake';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8411Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CaseIntake.ObjectSet;
-    props: CaseIntake.Props;
-    linksType: CaseIntake.Links;
-    strictProps: CaseIntake.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CaseIntake';
-    description: 'A citizen-submitted case or service request entering the public administration pipeline, tracked from initial filing through resolution.';
-    displayName: 'Case Intake Record';
+    objectSet: Isic8411Receipt.ObjectSet;
+    props: Isic8411Receipt.Props;
+    linksType: Isic8411Receipt.Links;
+    strictProps: Isic8411Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8411Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8411.';
+    displayName: 'ISIC-8411 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface CaseIntake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      decisions: $ObjectMetadata.Link<CaseDecision, true>;
-      receivingJurisdiction: $ObjectMetadata.Link<JurisdictionRegistry, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic8411SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CaseNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      caseNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,21 +193,9 @@ export interface CaseIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FilingTimestamp'
-       */
-      filingTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +205,39 @@ export interface CaseIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'OntologyVerificationState'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceCategory'
+       *   display name: 'ReceiptId'
        */
-      serviceCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmitterId'
+       *   display name: 'RootCid'
        */
-      submitterId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface CaseIntake extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CaseIntake';
+    rid: 'ri.Isic8411Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CaseIntake = {
+export const Isic8411Receipt = {
   type: 'object',
-  apiName: 'CaseIntake',
+  apiName: 'Isic8411Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CaseIntake',
+    rid: 'ri.Isic8411Receipt',
   },
-} satisfies CaseIntake & { internalDoNotUseMetadata: { rid: string } } as CaseIntake;
+} satisfies Isic8411Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8411Receipt;

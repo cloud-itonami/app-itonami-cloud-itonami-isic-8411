@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CaseIntake } from './CaseIntake.js';
-import type { CitizenNotification } from './CitizenNotification.js';
-import type { AppealRecord } from './AppealRecord.js';
+import type { Isic8411ConceptNode } from './Isic8411ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CaseDecision {
+export namespace Isic8411CrosswalkEdge {
   export type PropertyKeys =
-    | 'caseIntakeId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'decisionCode'
-    | 'decisionTimestamp'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorCheckPassed'
-    | 'outcome'
-    | 'reasoningSummary'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly appeals: AppealRecord.ObjectSet;
-    readonly notifications: CitizenNotification.ObjectSet;
-    readonly originatingCase: $SingleLinkAccessor<CaseIntake>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic8411ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CaseIntakeId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly caseIntakeId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,27 +58,15 @@ export namespace CaseDecision {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionCode'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly decisionCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DecisionTimestamp'
-     */
-    readonly decisionTimestamp: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -91,21 +82,33 @@ export namespace CaseDecision {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorCheckPassed'
+     *   display name: 'MappingRelation'
      */
-    readonly governorCheckPassed: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Outcome'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly outcome: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReasoningSummary'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reasoningSummary: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,35 +124,35 @@ export namespace CaseDecision {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CaseDecision, CaseDecision.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8411CrosswalkEdge, Isic8411CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CaseDecision.Props = keyof CaseDecision.Props,
-  > = $Osdk.Instance<CaseDecision, OPTIONS, K>;
+    K extends keyof Isic8411CrosswalkEdge.Props = keyof Isic8411CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic8411CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CaseDecision.Props = keyof CaseDecision.Props,
+    K extends keyof Isic8411CrosswalkEdge.Props = keyof Isic8411CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CaseDecision extends $ObjectTypeDefinition {
+export interface Isic8411CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CaseDecision';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8411CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CaseDecision.ObjectSet;
-    props: CaseDecision.Props;
-    linksType: CaseDecision.Links;
-    strictProps: CaseDecision.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CaseDecision';
-    description: 'The formal administrative decision rendered on a case, including outcome, reasoning, and notification requirements.';
-    displayName: 'Case Decision Record';
+    objectSet: Isic8411CrosswalkEdge.ObjectSet;
+    props: Isic8411CrosswalkEdge.Props;
+    linksType: Isic8411CrosswalkEdge.Links;
+    strictProps: Isic8411CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic8411CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-8411 concepts to external registries.';
+    displayName: 'ISIC-8411 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,26 +160,30 @@ export interface CaseDecision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      appeals: $ObjectMetadata.Link<AppealRecord, true>;
-      notifications: $ObjectMetadata.Link<CitizenNotification, true>;
-      originatingCase: $ObjectMetadata.Link<CaseIntake, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic8411ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CaseIntakeId'
+       *   display name: 'CanonicalTargetId'
        */
-      caseIntakeId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,27 +193,15 @@ export interface CaseDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionCode'
+       *   display name: 'CrosswalkEdgeId'
        */
-      decisionCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DecisionTimestamp'
-       */
-      decisionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,21 +217,33 @@ export interface CaseDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorCheckPassed'
+       *   display name: 'MappingRelation'
        */
-      governorCheckPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Outcome'
+       *   display name: 'OntologyVerificationState'
        */
-      outcome: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReasoningSummary'
+       *   display name: 'RepositoryAnchorId'
        */
-      reasoningSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,21 +257,21 @@ export interface CaseDecision extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CaseDecision';
+    rid: 'ri.Isic8411CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CaseDecision = {
+export const Isic8411CrosswalkEdge = {
   type: 'object',
-  apiName: 'CaseDecision',
+  apiName: 'Isic8411CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CaseDecision',
+    rid: 'ri.Isic8411CrosswalkEdge',
   },
-} satisfies CaseDecision & { internalDoNotUseMetadata: { rid: string } } as CaseDecision;
+} satisfies Isic8411CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic8411CrosswalkEdge;

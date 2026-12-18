@@ -1,6 +1,6 @@
-export { AppealRecord } from './objects/AppealRecord.js';
-export { CaseDecision } from './objects/CaseDecision.js';
-export { CaseIntake } from './objects/CaseIntake.js';
-export { CitizenNotification } from './objects/CitizenNotification.js';
-export { JurisdictionRegistry } from './objects/JurisdictionRegistry.js';
-export { ProcedureAssessment } from './objects/ProcedureAssessment.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic8411ConceptNode } from './objects/Isic8411ConceptNode.js';
+export { Isic8411CrosswalkEdge } from './objects/Isic8411CrosswalkEdge.js';
+export { Isic8411Receipt } from './objects/Isic8411Receipt.js';
+export { Isic8411SchemeEntry } from './objects/Isic8411SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
